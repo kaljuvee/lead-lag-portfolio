@@ -7,7 +7,6 @@ import plotly.figure_factory as ff
 from plotly.subplots import make_subplots
 import networkx as nx
 from scipy.stats import pearsonr
-import seaborn as sns
 
 # Page configuration
 st.set_page_config(
