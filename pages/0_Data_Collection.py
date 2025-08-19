@@ -67,14 +67,49 @@ if st.sidebar.button("🔄 Get Data", type="primary"):
     with st.spinner("Downloading market data..."):
         try:
             if selection_method == "Top Market Cap":
-                # Get S&P 500 tickers as proxy for large cap stocks
-                sp500_url = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
-                sp500_table = pd.read_html(sp500_url)[0]
-                tickers_list = sp500_table['Symbol'].head(num_stocks).tolist()
+                # Use a predefined list of large cap stocks instead of scraping
+                large_cap_tickers = [
+                    'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA', 'BRK-B', 'UNH', 'JNJ',
+                    'JPM', 'V', 'PG', 'XOM', 'HD', 'CVX', 'MA', 'BAC', 'ABBV', 'PFE',
+                    'AVGO', 'COST', 'DIS', 'KO', 'MRK', 'PEP', 'TMO', 'WMT', 'ABT', 'ACN',
+                    'CSCO', 'LIN', 'DHR', 'VZ', 'ADBE', 'TXN', 'CRM', 'NEE', 'ORCL', 'AMD',
+                    'QCOM', 'PM', 'NFLX', 'RTX', 'HON', 'UPS', 'T', 'SPGI', 'LOW', 'INTU',
+                    'GS', 'AMGN', 'MS', 'CAT', 'IBM', 'CVS', 'BKNG', 'DE', 'AXP', 'BLK',
+                    'GILD', 'MDT', 'LMT', 'SYK', 'TJX', 'ADP', 'TMUS', 'CI', 'VRTX', 'SCHW',
+                    'MO', 'ZTS', 'FIS', 'MMM', 'PYPL', 'CB', 'SO', 'C', 'BSX', 'MDLZ',
+                    'ISRG', 'DUK', 'CME', 'PLD', 'AON', 'CL', 'ITW', 'EOG', 'ICE', 'WM',
+                    'GE', 'USB', 'PNC', 'APD', 'EQIX', 'SHW', 'FCX', 'NSC', 'GM', 'TGT',
+                    'EMR', 'COP', 'PSA', 'GD', 'WELL', 'MCO', 'BDX', 'TFC', 'ECL', 'NOC',
+                    'REGN', 'DXCM', 'COF', 'ATVI', 'KLAC', 'MRNA', 'SNPS', 'CDNS', 'MCHP', 'ADI',
+                    'ORLY', 'CSX', 'SBUX', 'AMAT', 'LRCX', 'MU', 'TT', 'FISV', 'SLB', 'WDAY',
+                    'PANW', 'AEP', 'ROP', 'ROST', 'PAYX', 'FAST', 'ODFL', 'EXC', 'KMB', 'CTAS',
+                    'VRSK', 'CTSH', 'PCAR', 'MNST', 'NXPI', 'KHC', 'EA', 'LULU', 'IDXX', 'VRSN',
+                    'ANSS', 'EW', 'BIIB', 'CHTR', 'MARSH', 'GWW', 'CPRT', 'CSGP', 'PAYX', 'MSCI',
+                    'MKTX', 'ILMN', 'ALGN', 'CTVA', 'CARR', 'OTIS', 'PAYC', 'FTNT', 'DLTR', 'CERN',
+                    'WBA', 'EBAY', 'SIVB', 'ZBRA', 'NTAP', 'VIAC', 'PEAK', 'JKHY', 'SWKS', 'MXIM'
+                ]
+                tickers_list = large_cap_tickers[:num_stocks]
             elif selection_method == "S&P 500":
-                sp500_url = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
-                sp500_table = pd.read_html(sp500_url)[0]
-                tickers_list = sp500_table['Symbol'].tolist()
+                # Use a predefined list of S&P 500 stocks
+                sp500_tickers = [
+                    'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA', 'BRK-B', 'UNH', 'JNJ',
+                    'JPM', 'V', 'PG', 'XOM', 'HD', 'CVX', 'MA', 'BAC', 'ABBV', 'PFE',
+                    'AVGO', 'COST', 'DIS', 'KO', 'MRK', 'PEP', 'TMO', 'WMT', 'ABT', 'ACN',
+                    'CSCO', 'LIN', 'DHR', 'VZ', 'ADBE', 'TXN', 'CRM', 'NEE', 'ORCL', 'AMD',
+                    'QCOM', 'PM', 'NFLX', 'RTX', 'HON', 'UPS', 'T', 'SPGI', 'LOW', 'INTU',
+                    'GS', 'AMGN', 'MS', 'CAT', 'IBM', 'CVS', 'BKNG', 'DE', 'AXP', 'BLK',
+                    'GILD', 'MDT', 'LMT', 'SYK', 'TJX', 'ADP', 'TMUS', 'CI', 'VRTX', 'SCHW',
+                    'MO', 'ZTS', 'FIS', 'MMM', 'PYPL', 'CB', 'SO', 'C', 'BSX', 'MDLZ',
+                    'ISRG', 'DUK', 'CME', 'PLD', 'AON', 'CL', 'ITW', 'EOG', 'ICE', 'WM',
+                    'GE', 'USB', 'PNC', 'APD', 'EQIX', 'SHW', 'FCX', 'NSC', 'GM', 'TGT',
+                    'EMR', 'COP', 'PSA', 'GD', 'WELL', 'MCO', 'BDX', 'TFC', 'ECL', 'NOC',
+                    'REGN', 'DXCM', 'COF', 'ATVI', 'KLAC', 'MRNA', 'SNPS', 'CDNS', 'MCHP', 'ADI',
+                    'ORLY', 'CSX', 'SBUX', 'AMAT', 'LRCX', 'MU', 'TT', 'FISV', 'SLB', 'WDAY',
+                    'PANW', 'AEP', 'ROP', 'ROST', 'PAYX', 'FAST', 'ODFL', 'EXC', 'KMB', 'CTAS',
+                    'VRSK', 'CTSH', 'PCAR', 'MNST', 'NXPI', 'KHC', 'EA', 'LULU', 'IDXX', 'VRSN',
+                    'ANSS', 'EW', 'BIIB', 'CHTR', 'MARSH', 'GWW', 'CPRT', 'CSGP', 'PAYX', 'MSCI'
+                ]
+                tickers_list = sp500_tickers
             
             # Download data
             data = {}
